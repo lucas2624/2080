@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conversation</title>
+    < style >
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h3 id="text">AslamOalaikum</h3>
+
+<div id="options">
+    <button onclick="step1()">Walaikum Salam</button>
+</div>
+
+<script>
+function step1() {
+    document.getElementById("text").innerText = "How are you doing?";
+    document.getElementById("options").innerHTML = `
+        <button onclick="great()">I am doing great</button>
+        <button onclick="alright()">Mmm alright</button>
+    `;
+}
+
+function great() {
+    document.getElementById("text").innerText = "Good to know 🌸";
+    weather();
+}
+
+function alright() {
+    document.getElementById("text").innerText = "Okay";
+    weather();
+}
+
+function weather() {
+    setTimeout(() => {
+        document.getElementById("text").innerText = "How is the weather there?";
+        document.getElementById("options").innerHTML = `
+            <button onclick="life()">Ok</button>
+            <button onclick="life()">Ok</button>
+        `;
+    }, 800);
+}
+
+function life() {
+    document.getElementById("text").innerText = "How is your life going?";
+    document.getElementById("options").innerHTML = `
+        <button onclick="lifeReply()">Same routine</button>
+        <button onclick="lifeReply()">It's going good</button>
+    `;
+}
+
+function lifeReply() {
+    document.getElementById("text").innerText = "That's completely right";
+    ramadan();
+}
+
+function ramadan() {
+    setTimeout(() => {
+        document.getElementById("text").innerText =
+        "Ramadan is coming, so how are you feeling?";
+        document.getElementById("options").innerHTML = `
+            <button onclick="blessed()">Good</button>
+            <button onclick="blessed()">Blessed</button>
+        `;
+    }, 800);
+}
+
+function blessed() {
+    document.getElementById("text").innerText =
+    "I consider myself very blessed. Allah always gives me more than I expect 🌸";
+    document.getElementById("options").innerHTML = `
+        <button onclick="eat()">MashAllah</button>
+        <button onclick="eat()">No doubt</button>
+    `;
+}
+
+function eat() {
+    document.getElementById("text").innerText = "Have you eaten?";
+    document.getElementById("options").innerHTML = `
+        <button onclick="byeYes()">Yes</button>
+        <button onclick="byeNo()">No</button>
+    `;
+}
+
+function byeYes() {
+    document.getElementById("text").innerText = "Good 🌸";
+    end();
+}
+
+function byeNo() {
+    document.getElementById("text").innerText = "Kiu?";
+    end();
+}
+
+function end() {
+    setTimeout(() => {
+        document.getElementById("text").innerText = "Okay, Khuda Hafiz 🌸";
+        document.getElementById("options").innerHTML = "";
+    }, 800);
+}
+</script>
+
+</body>
+</html>
